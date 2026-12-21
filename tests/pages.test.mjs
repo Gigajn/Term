@@ -6,11 +6,11 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EN, ID } from '../js/i18n.js';
-import { SITE_CONFIG, signupUrl, hasPricingSource } from '../js/config.js';
+import { SITE_CONFIG, signupUrl, demoUrl, hasPricingSource } from '../js/config.js';
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => readFileSync(join(SITE, f), 'utf8');
-const PAGES = ['index.html', 'pricing.html', 'food-cost-calculator.html', 'signup.html', 'privacy.html', 'terms.html',
+const PAGES = ['index.html', 'pricing.html', 'food-cost-calculator.html', 'signup.html', 'demo.html', 'privacy.html', 'terms.html',
   'privacy-id.html', 'terms-id.html', 'delete-account.html', 'status.html'];
 const MARKETING = ['index.html', 'pricing.html', 'food-cost-calculator.html'];
 // Dokumen hukum: edisi English di terms/privacy.html, edisi Indonesia di *-id.html (#344).
@@ -73,6 +73,20 @@ test('tombol daftar mengarah ke alur Pendaftaran Mandiri Merchant', () => {
   const url = new URL(signupUrl('https://app.contoh.id'));
   assert.equal(url.origin, 'https://app.contoh.id');
   assert.equal(url.searchParams.get('daftar'), '1');
+});
+
+test('Akun Demo: tautan kecil di footer company profile, bukan tombol utama', () => {
+  const home = read('index.html');
+  const links = [...home.matchAll(/<a [^>]*href="demo\.html"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(links.length, 1, 'satu tautan demo saja');
+  const footer = home.slice(home.indexOf('<footer'));
+  assert.ok(footer.includes('href="demo.html"'), 'tautan demo hanya di footer');
+  assert.match(read('demo.html'), /<meta name="robots" content="noindex">/);
+  assert.match(read('demo.html'), /js\/demo\.js/);
+  assert.match(read('js/demo.js'), /demoUrl\(/);
+  const url = new URL(demoUrl('https://app.contoh.id'));
+  assert.equal(url.origin, 'https://app.contoh.id');
+  assert.equal(url.searchParams.get('demo'), '1');
 });
 
 test('harga tidak ditulis di situs: satu sumber di data Paket Langganan', () => {

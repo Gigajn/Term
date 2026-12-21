@@ -30,6 +30,9 @@ const MODULE_LABELS = {
     email_reports: 'Laporan email',
     ai_assistant: 'Asisten AI',
     whatsapp_assistant: 'Asisten WhatsApp',
+    purchasing: 'Pemasok dan pesanan pembelian',
+    // table_order, station_printing, promotions, customer_wallet (migrasi 834)
+    // sengaja belum diberi label: fiturnya belum dibangun, jadi belum dijual.
   },
   en: {
     pos_checkout: 'Staffed checkout: cash, QRIS, and customer credit',
@@ -51,6 +54,7 @@ const MODULE_LABELS = {
     email_reports: 'Email reports',
     ai_assistant: 'AI assistant',
     whatsapp_assistant: 'WhatsApp assistant',
+    purchasing: 'Suppliers and purchase orders',
   },
 };
 

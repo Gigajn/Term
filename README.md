@@ -27,6 +27,13 @@ Semua tombol menuju `signup.html`, yang mengalihkan ke `{appUrl}/?daftar=1`.
 Halaman login aplikasi membuka wizard Pendaftaran Mandiri Merchant satu kali
 (`lib/features/auth/domain/signup_link.dart`).
 
+## Tautan demo
+Satu tautan kecil "Live demo" di footer `index.html` (sengaja tidak menonjol)
+menuju `demo.html`, yang mengalihkan ke `{appUrl}/?demo=1`. Layar masuk
+aplikasi lalu menampilkan pilihan peran Akun Demo
+(`lib/features/auth/domain/demo_link.dart`). Data demo hanya tersimpan di
+peramban pengunjung; layar masuk biasa tidak menampilkan demo.
+
 ## Pasang
 Situs terbit di `https://snouvier-web.celvre.tech` dari repo terpisah
 `Gigajn/snouvier-web`, karena satu repo hanya bisa tersambung ke satu proyek

@@ -125,6 +125,7 @@ export const EN = {
   'calc.ctaTitle': 'Save this recipe in Snouvier',
   'calc.ctaBody': 'Snouvier deducts ingredients with every sale and keeps your food cost current when purchase prices change. Free for 14 days.',
   'foot.calc': 'Food cost calculator',
+  'foot.demo': 'Live demo',
 };
 
 export const ID = {
@@ -249,6 +250,7 @@ export const ID = {
   'calc.ctaTitle': 'Simpan resep ini di Snouvier',
   'calc.ctaBody': 'Snouvier memotong stok bahan pada setiap penjualan dan memperbarui HPP ketika harga beli berubah. Gratis selama 14 hari.',
   'foot.calc': 'Kalkulator HPP',
+  'foot.demo': 'Coba demo',
 };
 
 const STORE_KEY = 'gf-site-lang';

@@ -26,6 +26,17 @@ export function signupUrl(appUrl = SITE_CONFIG.appUrl) {
   return url.href;
 }
 
+// Parameter yang sama dibaca DemoLink di aplikasi
+// (lib/features/auth/domain/demo_link.dart): layar masuk membuka pilihan
+// peran Akun Demo.
+export const DEMO_PARAM = 'demo';
+
+export function demoUrl(appUrl = SITE_CONFIG.appUrl) {
+  const url = new URL('/', appUrl);
+  url.searchParams.set(DEMO_PARAM, '1');
+  return url.href;
+}
+
 export function hasPricingSource(config = SITE_CONFIG) {
   return /^https:\/\//.test(config.supabaseUrl || '') &&
     !!config.supabaseAnonKey && !/^REPLACE_/.test(config.supabaseAnonKey);
